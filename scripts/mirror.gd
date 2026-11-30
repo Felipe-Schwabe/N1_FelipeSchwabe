@@ -35,6 +35,8 @@ func set_selected(value: bool) -> void:
 func rotate_by_step(direction: int) -> void:
 	if not is_active or not can_rotate:
 		return
+	if direction != -1 and direction != 1:
+		return
 
 	rotation_degrees += rotate_step_degrees * float(direction)
 	rotated.emit(self)
